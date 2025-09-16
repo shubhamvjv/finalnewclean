@@ -1,0 +1,16 @@
+// Processed by Backstage Scaffolder (Nunjucks)
+// Ensure the repo name is a safe slug for URLs (lowercase, hyphens)
+const repoName = "{{ values.name | lower | replace(' ', '-') }}";
+const basePath = `/${repoName}`;
+
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: 'export',
+  basePath,
+  assetPrefix: `${basePath}/`,
+  images: { unoptimized: true },
+  trailingSlash: true,
+};
+
+module.exports = nextConfig;
